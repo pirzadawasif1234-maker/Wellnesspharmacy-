@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wellness Pharmacy - Karachi</title>
+<script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#FFF8F0;padding-bottom:110px}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:13px;font-weight:bold}
+input,textarea,select{padding:12px;border:1px solid #ddd;border-radius:12px;width:100%;margin:5px 0}
+.top{background:#fff;padding:10px;position:sticky;top:0;z-index:20}
+.blackBar{background:#000;color:#fff;border-radius:14px;padding:13px;display:flex;align-items:center;justify-content:center;gap:10px}
+.blackBar b{font-size:22px}#secretN{color:#fff;background:transparent;border:0;padding:0;margin:0;font-size:22px;font-weight:900}
+.topbar{display:flex;gap:6px;overflow-x:auto;padding:8px 0;justify-content:center}
+.topBtn{white-space:nowrap;background:#EAF5EF;padding:7px 12px;font-size:12px;border-radius:20px}
+main{max-width:820px;margin:auto;padding:10px}
+.search{display:flex;gap:8px}.search input{border:2px solid #000}.search button{background:#000;color:#fff}
+.banner{background:linear-gradient(135deg,#000,#FF6B35,#FFD700);color:#fff;border-radius:16px;padding:14px;margin:10px 0;display:flex;justify-content:space-between}
+.products{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.card{background:#fff;border-radius:16px;padding:11px;border:1px solid #FFE8B8}
+.photo{height:100px;border-radius:12px;background:#FFF8E1;display:flex;align-items:center;justify-content:center;text-align:center}
+.price{font-size:18px;font-weight:900}.mrp{font-size:12px;color:#999;text-decoration:line-through}
+.add{background:#000;color:#fff;width:100%;margin-top:7px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:2px solid #FFD700;display:flex;gap:8px;padding:10px;z-index:90}
+.bottom button{flex:1;font-size:13px;background:#EAF5EF}.bottom button.offerBtn{background:#FFD700}
+.bottom button.orderCenter{flex:1.6!important;font-size:19px!important;background:linear-gradient(90deg,#000 50%,#FFD700 50%)!important;color:#fff!important;border:2px solid #000!important}
+.overlay{display:none;position:fixed;inset:0;background:#0009;z-index:200;overflow:auto;padding:10px}
+.modal{max-width:600px;margin:12px auto;background:#fff;border-radius:18px;padding:16px}
+.close{float:right;background:#eee}
+#toast{position:fixed;top:12px;left:50%;transform:translateX(-50%);background:#000;color:#fff;padding:12px 18px;border-radius:30px;font-weight:bold;z-index:9999;display:none}
+#adminPage,#orderPage,#offersPage,#loginPage{display:none;max-width:900px;margin:auto;padding:10px;background:#FFF8F0;min-height:100vh}
+.adminTop{background:#000;color:#fff;border-radius:0 0 16px 16px;padding:10px 12px;margin:-10px -10px 10px;display:flex;justify-content:space-between}
+.adminTop b{color:#FFD700}.adminTop button{background:#FFD700;color:#000;padding:7px 10px;font-size:12px}
+.box{background:#fff;border:2px solid #000;border-radius:16px;padding:14px;margin:10px 0}
+.copyTable{width:100%;border-collapse:collapse;background:#fff;border:2px solid #000;margin:10px 0}
+.copyTable td{border:2px solid #000;padding:10px 2px;text-align:center;font-weight:bold;font-size:12px}
+.setRow{display:flex;justify-content:space-between;background:#fff;border:1px solid #ddd;border-radius:12px;padding:12px;margin:6px 0}
+.orderCard{background:#fff;border:2px solid #FFE8B8;border-radius:14px;padding:12px;margin:8px 0;display:flex;justify-content:space-between;align-items:center}
+.billBox{background:#FFF8E1;border:2px solid #000;border-radius:12px;padding:12px;font-weight:bold}
+.congratsCard{background:#fff;border:4px solid #FFD700;border-radius:22px;padding:22px 18px;text-align:center;max-width:360px;width:100%}
+.congratsName{color:#DC2626!important;font-size:30px;font-weight:900;display:block;margin:6px 0}
+.fileBox{border:3px dashed #2563EB;border-radius:14px;padding:16px;text-align:center;background:#EFF6FF;margin:8px 0}
+.fileInput{width:100%;padding:14px;background:#2563EB!important;color:#fff!important;border:0!important;border-radius:12px!important;font-weight:bold!important}
+.scanBox{border:3px dashed #FF6B35;border-radius:14px;padding:14px;background:#FFF7ED;margin:10px 0}
+#qrReader{width:100%;max-width:320px;margin:10px auto;border:3px solid #000;border-radius:12px;overflow:hidden;display:none}
+</style>
+</head>
+<body>
+
+<div id="shopView">
+<header class="top"><div style="max-width:820px;margin:auto">
+<div class="blackBar"><span style="font-size:34px">💊</span><div><b>Well<span id="secretN">n</span>ess Pharmacy</b><br><small>Ghar Baithe Dawai • Delivery Available • Karachi</small></div><span style="background:#FFD700;color:#000;font-size:10px;font-weight:900;padding:2px 7px;border-radius:20px">PREMIUM</span></div>
+<div style="display:flex;justify-content:space-between;margin-top:8px;font-size:12px"><span>📍 Karachi • 🚚 Delivery Available</span><span>📞 0317-2105978</span></div>
+</div>
+<div class="topbar"><button class="topBtn" data-act="home">🏠 Home</button><button class="topBtn" data-act="offers">🎁 Offers</button><a class="topBtn" href="https://api.whatsapp.com/send?phone=923172105978&text=Assalam-o-Alaikum!%20Mujhe%20dawa%20chahiye." target="_blank">💬 WhatsApp Karo</a><button class="topBtn" data-act="parchi">📸 Parchi</button></div></header>
+<main><div class="search"><input id="search" placeholder="🔍 Dawai likhein..."><button data-act="search">🔍</button></div>
+<div class="banner"><div><b>🎉 WELLNESS10</b><br><small>10% OFF - Har Dawai Par</small><div style="font-size:11px">⭐ 100% Original • 🚚 Delivery Available</div></div><div style="font-size:38px">💊</div></div>
+<div class="products" id="products"></div></main>
+<div class="bottom"><button data-act="home">🏠 Home</button><button class="orderCenter" data-act="openOrder">🛒 Order (<span id="cartCount">0</span>)</button><button class="offerBtn" data-act="offers">🎁 Offers</button></div>
+</div>
+
+<div id="loginPage"><div class="adminTop"><button data-act="home">⬅️ Shop</button><b>🔐 Admin Login</b><span>Wellness</span></div>
+<div style="max-width:420px;margin:30px auto;text-align:center"><div style="font-size:60px">🔐</div><h2>Admin Login</h2><div class="box"><input id="loginPassInput" type="password" placeholder="Password likhein..." style="font-size:20px;text-align:center;border:3px solid #000"><p id="loginPassMsg" style="color:#DC2626;font-weight:bold"></p><button data-act="login" style="background:#000;color:#fff;width:100%;padding:18px;font-size:19px">🔓 ADMIN KHOLO</button><button data-act="home" style="background:#eee;width:100%;margin-top:8px">⬅️ Wapas Shop</button></div></div></div>
+
+<div id="offersPage"><div class="adminTop"><button data-act="home">⬅️ Shop</button><b>🎁 Offers</b><span>Wellness</span></div><h2 style="text-align:center">🎁 Hamari Offers</h2><div class="box"><h3>🔥 WELLNESS10 - 10% OFF</h3><p>Har dawai par 10% OFF. Coupon: WELLNESS10</p><button class="add" data-act="home" style="background:#000;color:#fff;width:100%">🛒 Order Karo</button></div><div class="box"><h3>🚚 Rs 1500+ par Delivery FREE</h3><p>Rs 1500 se upar ke order par Delivery FREE.</p></div><br><button data-act="home" style="background:#000;color:#fff;width:100%">⬅️ Wapas Shop</button></div>
+
+<div id="orderPage"><div class="adminTop"><button data-act="home">⬅️ Wapas Shop</button><b>🛒 Order Confirm Karo</b><span>Wellness</span></div>
+<div class="box"><h3>💊 Aapka Order <span id="orderCountBadge" style="font-size:12px;background:#000;color:#fff;padding:3px 9px;border-radius:20px">0 dawa</span></h3><div id="orderItems"></div><div style="display:flex;gap:8px;margin-top:10px"><input id="coupon" placeholder="🎁 Coupon: WELLNESS10"><button data-act="applyCoupon" style="background:#EAF5EF">Apply</button></div><div id="orderBill" class="billBox" style="margin-top:10px"></div><div style="text-align:center;margin-top:8px"><button data-act="clearCart" style="background:#FEE2E2;color:#DC2626">🗑️ Saara Order Kaat Do</button></div></div>
+<div class="box"><h3>📍 Delivery Address *</h3><textarea id="custaddress" placeholder="House 123, Street 5, Gulshan-e-Iqbal, Karachi" style="min-height:90px"></textarea><label>💳 Payment</label><select id="payment"><option>Cash on Delivery</option><option>JazzCash</option><option>Easypaisa</option><option>Udhar / Khata</option></select><div id="waPreview" style="background:#DCF8C6;border-radius:12px;padding:12px;font-size:13px;white-space:pre-wrap;margin:10px 0"></div><div style="text-align:center"><a id="waOrderLink" href="https://api.whatsapp.com/send?phone=923172105978" target="_blank" style="display:block;width:94%;max-width:560px;margin:10px auto;background:linear-gradient(90deg,#000 55%,#FFD700 55%);color:#fff;border:3px solid #FFD700;border-radius:20px;padding:20px 10px;font-size:22px;font-weight:900;text-decoration:none">✅ ORDER CONFIRM KARO<br><small style="font-size:12px">WHATSAPP KHUL JAYEGA</small></a></div><button data-act="home" style="background:#eee;width:100%;margin-top:8px">⬅️ Wapas Shop</button></div></div>
+
+<div id="adminPage"><div class="adminTop"><button data-act="home">⬅️ Shop</button><b>⚙️ Admin - Sirf Tum</b><span>Wellness Pharmacy</span></div>
+<table class="copyTable"><tr><td data-tab="all">⭐<br>All</td><td data-tab="manual">✋<br>Manual</td><td data-tab="computer">💻<br>Computer</td><td data-tab="cust">👤<br>Customer</td><td data-tab="record">👥<br>Record</td></tr></table>
+<table class="copyTable"><tr><td data-tab="invoice">🧾<br>Invoice</td><td data-tab="scan">📷<br>Scan</td><td data-tab="share">📡<br>Share</td><td data-tab="setting">⚙️<br>Setting</td><td data-act="home">🏠<br>Shop</td></tr></table>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px"><div style="background:#fff;border-radius:12px;padding:8px;text-align:center"><small>Total Sale</small><b id="statSale" style="display:block">Rs 0</b></div><div style="background:#fff;border-radius:12px;padding:8px;text-align:center"><small>Customers</small><b id="statCust" style="display:block">0</b></div><div style="background:#fff;border-radius:12px;padding:8px;text-align:center"><small>Udhar</small><b id="statUdhar" style="display:block">Rs 0</b></div></div>
+
+<div id="sec-all" class="box"><h3>⭐ All - Sab Kuch</h3><div class="setRow" data-tab="record"><span>👥 Record - Khata / Hisab</span><b>›</b></div><div class="setRow" data-tab="invoice"><span>🧾 Invoice - Bill</span><b>›</b></div><div class="setRow" data-tab="manual"><span>➕ Manual - Nayi Dawai Add Karo</span><b>›</b></div><div class="setRow" data-tab="computer"><span>💻 Computer - File Se Dawai Lao</span><b>›</b></div><div class="setRow" data-tab="scan"><span>📷 Scan - Computer Ka Data App Me Lao</span><b>›</b></div><div class="setRow" data-tab="share"><span>📡 Share / Backup</span><b>›</b></div><div class="setRow" data-tab="setting"><span>⚙️ Setting</span><b>›</b></div></div>
+
+<div id="sec-manual" class="box"><h3>✋ Manual - Nayi Dawai</h3><input id="mName" placeholder="Dawai ka naam - Panadol"><input id="mPrice" type="number" placeholder="Price - 69"><input id="mMrp" type="number" placeholder="MRP - 85"><input id="mUse" placeholder="Kis kaam ki - Bukhar"><button data-act="addManual" style="background:#000;color:#fff;width:100%">✅ DAWAI ADD KARO</button><p id="mMsg" style="font-weight:bold;text-align:center"></p><hr><div id="manualList"></div></div>
+
+<div id="sec-computer" class="box"><h3>💻 Computer - File Se Dawai Lao (AUTO)</h3>
+<div class="fileBox"><div style="font-size:36px">📁</div><b>Direct File Add Karo - Khud Ba Khud Data Aa Jayega</b><p style="font-size:12px">Excel (.xlsx) / CSV / TXT - koi button dabane ki zaroorat nahi</p>
+<input type="file" id="mainFile" class="fileInput" accept=".csv,.txt,.json,.xlsx,.xls">
+<p id="fileNameShow" style="font-size:12px;font-weight:bold"></p><p id="fileMsg" style="font-weight:bold"></p>
+<div style="background:#fff;border-radius:10px;padding:8px;font-size:12px;text-align:left"><b>Excel ka format:</b><br>Panadol | GSK | 85 | 69 | 50<br>Brufen | Abbott | 105 | 90 | 30<br><span style="color:#666">Naam | Company | MRP | Price | Kitni</span></div></div>
+<button data-act="downloadSample" style="background:#FFD700;width:100%">📥 SAMPLE CSV DOWNLOAD KARO</button><hr>
+<h3>📋 Ya Paste Kar Do</h3><textarea id="bigPaste" style="min-height:150px" placeholder="Panadol, GSK, 85, 69, 50"></textarea><button data-act="importBig" style="background:#000;color:#fff;width:100%">🚀 PASTE WALI DAWAI DALO</button><p id="bigMsg" style="font-weight:bold"></p></div>
+
+<div id="sec-cust" class="box"><h3>👤 Customer Add - Khata</h3><input id="custName" placeholder="Ahmed Bhai"><input id="custPhone" placeholder="0312-1234567"><input id="custMeds" placeholder="Panadol 2"><input id="custTotal" type="number" placeholder="Total 500"><input id="custPaid" type="number" placeholder="Diye 200"><div id="khataPreview" style="background:#F8FFFB;border-radius:10px;padding:10px;font-weight:bold;text-align:center">Udhar: Rs 0</div><button data-act="addKhata" style="background:#000;color:#fff;width:100%">➕ CUSTOMER SAVE KARO</button><hr><div id="custListShow"></div></div>
+<div id="sec-record" class="box"><h3>👥 Record - Khata</h3><input id="medSearch" placeholder="🔍 Dawai se dhoondo"><div id="medHistory"></div><hr><div id="recordList"></div></div>
+<div id="sec-invoice" class="box"><h3>🧾 Invoice - Bill</h3><input id="invSearch" placeholder="🔍 Customer - Wahab"><div id="invoiceList"></div></div>
+
+<!-- SCAN - AB SIRF COMPUTER SE APP ME LANA HAI, BHEJNA NAHI -->
+<div id="sec-scan" class="box"><h3>📷 Scan - Computer Ka Data App Me Lao</h3><p style="font-size:13px;background:#FFF8E1;padding:10px;border-radius:10px">Customer ko nazar nahi aayega. Sirf tumhare liye hai. <b>Tera data bahar nahi jayega, Computer ka data andar aayega.</b></p>
+
+<div class="scanBox" style="border-color:#2563EB;background:#EFF6FF"><h3 style="margin:0">📷 1. CAMERA SE SCAN KARO - Computer Ki Screen Wala QR</h3><p style="font-size:12px">Computer ki screen pe jo QR hoga, uske samne mobile ka camera karo. Scan hote hi data <b>khud ba khud</b> teri App me aa jayega.</p><button data-act="startScan" style="background:#2563EB;color:#fff;width:100%;padding:16px">📷 CAMERA KHOLO - SCAN KARO</button><button data-act="stopScan" style="background:#FEE2E2;color:#A00;width:100%;margin-top:6px">✕ CAMERA BAND KARO</button><div id="qrReader"></div><p id="scanCamMsg" style="font-weight:bold;text-align:center"></p><p style="font-size:11px;color:#666;text-align:center">Spck Preview me Camera / File band hota hai, is liye "Cannot Open File Chooser" aata hai. Chrome / Netlify link me Camera chalega.</p></div>
+
+<div class="scanBox"><h3 style="margin:0">📁 2. COMPUTER KI FILE DIRECT DALO</h3><p style="font-size:12px">Computer se Excel / CSV file yahan select karo, data khud ba khud aa jayega.</p><input type="file" id="scanFile" class="fileInput" accept=".csv,.txt,.json,.xlsx,.xls"><p id="scanFileMsg" style="font-weight:bold"></p></div>
+
+<div class="scanBox"><h3 style="margin:0">📋 3. COMPUTER SE COPY KIYA HUA DATA PASTE KARO</h3><p style="font-size:12px">Computer se data copy karke yahan paste karo.</p><textarea id="scanPaste" placeholder="Computer se copy kiya hua data / QR wala text yahan paste karo..." style="min-height:90px"></textarea><button data-act="importScan" style="background:#FF6B35;color:#fff;width:100%">📥 COMPUTER KA DATA MERI APP ME DALO</button><p id="scanMsg" style="font-weight:bold"></p></div></div>
+
+<div id="sec-share" class="box"><h3>📡 Share / Backup</h3><p style="font-size:12px">Sirf apna backup banane ke liye. Kisi ko bhejna ho to khud bhejo.</p><button data-act="makeShare" style="background:#2563EB;color:#fff;width:100%">🔄 SARA DATA BANAO</button><textarea id="shareText" style="min-height:100px;font-size:11px"></textarea><button data-act="copyShare" style="background:#000;color:#fff;width:100%">📋 COPY KARO</button><button data-act="downloadBackup" style="background:#FFD700;width:100%;margin-top:6px">💾 BACKUP DOWNLOAD</button><div class="fileBox"><b>📁 Backup File Direct Add Karo</b><input type="file" id="backupFile" class="fileInput" accept=".json,.txt,.csv,.xlsx,.xls"><p id="backupFileMsg" style="font-weight:bold"></p></div><textarea id="backupPaste" placeholder="Ya backup yahan paste karo..."></textarea><button data-act="importBackup" style="background:#000;color:#fff;width:100%">📥 BACKUP WAPAS LAO</button></div>
+<div id="sec-setting" class="box"><h3>⚙️ Setting</h3><label>📲 WhatsApp Number</label><input id="shopwa" value="923172105978"><label>🚚 Delivery Fee</label><input id="shopFee" type="number" value="150"><button data-act="saveSettings" style="background:#EAF5EF;width:100%">Save Karo</button><hr><label>📋 Meri Dawaiyan - Delete</label><input id="adminSearch" placeholder="Dhoondo..."><div id="adminProducts"></div></div>
+<br><button data-act="home" style="background:#000;color:#fff;width:100%">⬅️ Wapas Shop</button><button data-act="lockAdmin" style="background:#FEE2E2;color:#A00;width:100%;margin-top:8px">Admin Lock Karo</button></div>
+
+<div id="toast"></div>
+<div id="congratsBox" style="display:none;position:fixed;inset:0;background:#0009;z-index:99999;align-items:center;justify-content:center;padding:16px"><div class="congratsCard"><div style="font-size:50px">🎉</div><div style="font-size:22px;font-weight:900">Congratulations</div><span class="congratsName" id="congratsName">Panadol</span><div style="font-size:16px;font-weight:bold">Add To Cart Ho Gayi! ✅</div><div style="font-size:12px;color:#666;margin-top:6px">Cart me <span id="congratsCount">1</span> dawa ho gayi</div><button data-act="congratsOrder" style="background:linear-gradient(135deg,#000,#FFD700);color:#fff;width:100%;margin-top:12px;font-size:18px;padding:16px">🛒 ORDER KARO - ABHI</button><button data-act="closeCongrats" style="background:#eee;width:100%;margin-top:6px">👍 Aur Dawai Dekho</button></div></div>
+<div class="overlay" id="prescModal"><div class="modal"><button class="close" data-act="closePresc">✕</button><h2 style="text-align:center">📸 Parchi Bhejo</h2><p style="text-align:center;font-size:13px;color:#666">Naam likhein, WhatsApp dabayein, wahan photo attach kar dein.</p><input id="prescName" placeholder="Apna Naam - Ahmed"><input id="prescPhone" placeholder="Phone - 0312-1234567"><button data-act="sendPresc" style="background:#25D366;color:#fff;width:100%;margin-top:10px;padding:18px;font-size:19px">📲 WHATSAPP PAR PARCHI BHEJO</button></div></div>
+
+<script>
+(function(){
+var ADMIN_PASS="pirzada@(123)",nClicks=0,nTimer=null,adminUnlocked=false,html5Qr=null;
+var cart=[],coupon="",khata=[{name:"Wahab",phone:"0304836388",meds:"Panadol",total:100,paid:50,udhar:50}];
+var PRODS=[["Panadol","Paracetamol 500mg","GSK",69,85,"Bukhar, Sar Dard"],["Brufen","Ibuprofen 400mg","Abbott",90,105,"Dard, Soojan"],["Risek","Omeprazole 20mg","Getz",120,145,"Maida, Gas"],["Augmentin","Co-amoxiclav 625mg","GSK",450,520,"Infection"],["Cetrizine","Cetirizine 10mg","Platinum",45,55,"Nazla, Allergy"],["Arinac","Paracetamol + Pseudo","Abbott",85,100,"Flu, Nazla"],["Flagyl","Metronidazole 400mg","Sanofi",110,130,"Pait Kharab"],["Panadol Extra","Paracetamol + Caffeine","GSK",95,110,"Tez Sar Dard"],["Vitamin C","Ascorbic Acid","GSK",150,180,"Kamzori"],["ORS","ORS Salts","GSK",40,50,"Pani ki Kami"],["Disprin","Aspirin 300mg","Reckitt",55,65,"Sar Dard"],["Calpol","Paracetamol Syrup","GSK",180,210,"Bachon ka Bukhar"]];
+function $(id){return document.getElementById(id)}
+function waLink(p,m){return "https://api.whatsapp.com/send?phone="+p+"&text="+encodeURIComponent(m)}
+function toast(m){var t=$("toast");t.textContent=m;t.style.display="block";setTimeout(function(){t.style.display="none"},4000)}
+function hideAll(){["shopView","adminPage","orderPage","offersPage","loginPage"].forEach(function(id){$(id).style.display="none"})}
+function closeAll(){hideAll();$("shopView").style.display="block"}
+function openOffers(){hideAll();$("offersPage").style.display="block";window.scrollTo(0,0)}
+function openLoginPage(){hideAll();$("loginPage").style.display="block";$("loginPassMsg").textContent="";$("loginPassInput").value="";setTimeout(function(){$("loginPassInput").focus()},200)}
+function openAdmin(){hideAll();$("adminPage").style.display="block";showTab("all");updateStats()}
+function showTab(tab){["all","manual","computer","cust","record","invoice","scan","share","setting"].forEach(function(id){var e=$("sec-"+id);if(e)e.style.display=(id===tab)?"block":"none"});if(tab==="cust")renderCust();if(tab==="record")renderRecord();if(tab==="invoice")renderInv();if(tab==="setting")showAdminList();if(tab==="manual")renderManual()}
+function updateStats(){var sale=khata.reduce(function(s,k){return s+k.total},0);var ud=khata.reduce(function(s,k){return s+k.udhar},0);$("statSale").textContent="Rs "+sale;$("statCust").textContent=khata.length;$("statUdhar").textContent="Rs "+ud}
+function renderShop(){var html="";PRODS.forEach(function(p){html+='<div class="card" data-name="'+p[0]+'"><div class="photo"><div><div style="font-size:36px">💊</div><b>'+p[0]+'</b><div style="font-size:11px">'+p[1]+'</div></div></div><h3>'+p[0]+'</h3><div style="font-size:11px">'+p[2]+' • ⭐ Original</div><div><span class="price">Rs. '+p[3]+'</span> <span class="mrp">Rs '+p[4]+'</span></div><div style="font-size:11px">● Stock: 50 • '+p[5]+'</div><button class="add" data-add="'+p[0]+'" data-price="'+p[3]+'">🛒 ADD TO CART</button></div>'});$("products").innerHTML=html}
+function parseLine(l){l=(l||"").trim();if(!l)return null;if(/^(name|naam|medicine|dawai)/i.test(l))return null;var p=l.split(/[,;|\t]+/).map(function(s){return s.trim()}).filter(function(s){return s!==""});if(p.length<2)return null;var n=p[0],c=p.length>=2?p[1]:"Wellness",mrp=0,pr=0;if(p.length>=5){mrp=Number(p[2].replace(/[^0-9]/g,""))||0;pr=Number(p[3].replace(/[^0-9]/g,""))||0}else{pr=Number(p[p.length-1].replace(/[^0-9]/g,""))||0;if(p.length>=4)mrp=Number(p[2].replace(/[^0-9]/g,""))||pr}if(!n||!pr)return null;if(!mrp)mrp=pr;return [n,"Dawai",c,pr,mrp,"Dawai"]}
+function mergeProds(newList){var added=0;newList.forEach(function(r){if(!r||!r[0])return;var ex=PRODS.find(function(p){return p[0].toLowerCase()===r[0].toLowerCase()});if(ex){ex[3]=r[3];ex[4]=r[4]}else{PRODS.push(r);added++}});return added}
+function autoImportText(text,msgId){
+text=(text||"").trim();if(!text){toast("Khaali hai");return 0}
+try{var d=JSON.parse(text);if(d.products&&d.products.length){var list=d.products.map(function(x){return [x.name||x[0],x.mg||"Dawai",x.company||x[2]||"Wellness",x.price||x[3]||0,x.mrp||x[4]||x.price||0,"Dawai"]});mergeProds(list);renderShop();renderManual();if(msgId)$(msgId).textContent="✅ Computer se "+list.length+" dawai App me aa gayi!";toast("🎉 Computer se "+list.length+" dawai aa gayi!");return list.length}if(d.prods&&d.prods.length){mergeProds(d.prods);renderShop();renderManual();if(msgId)$(msgId).textContent="✅ Computer se "+d.prods.length+" dawai aa gayi!";toast("🎉 Computer se data aa gaya!");return d.prods.length}if(d.khata){d.khata.forEach(function(k){khata.push(k)});updateStats();renderCust();if(msgId)$(msgId).textContent="✅ Computer ka Khata aa gaya!";toast("✅ Computer ka data aa gaya!");return 1}}catch(e){}
+var added=0;text.split(/\r?\n/).forEach(function(l){var r=parseLine(l);if(!r)return;var ex2=PRODS.find(function(p){return p[0].toLowerCase()===r[0].toLowerCase()});if(ex2){ex2[3]=r[3];ex2[4]=r[4]}else{PRODS.push(r);added++}});renderShop();renderManual();if(msgId)$(msgId).textContent="✅ Computer se "+added+" dawai App me aa gayi! Shop me check karo.";toast("🎉 Computer se "+added+" dawai aa gayi!");return added}
+function autoImportFile(file,msgId,fileNameId){
+if(!file) return;
+if(fileNameId) $(fileNameId).textContent="📁 File: "+file.name+" - parh raha hun...";
+if(msgId) $(msgId).textContent="⏳ File parh raha hun...";
+var r=new FileReader();
+r.onload=function(ev){
+var name=file.name.toLowerCase();
+if(name.endsWith(".xlsx") || name.endsWith(".xls")){
+try{
+var wb=XLSX.read(ev.target.result,{type:"array"});
+var ws=wb.Sheets[wb.SheetNames[0]];
+var rows=XLSX.utils.sheet_to_json(ws,{header:1});
+var list=[];
+rows.forEach(function(row){
+if(!row[0] || String(row[0]).toLowerCase()==="name") return;
+var n=String(row[0]).trim(), c=row[1]||"Wellness", mrp=Number(row[2])||0, pr=Number(row[3])||0;
+if(!n || !pr) return;
+if(!mrp) mrp=pr;
+list.push([n,"Dawai",c,pr,mrp,"Dawai"]);
+});
+mergeProds(list);renderShop();renderManual();
+if(msgId) $(msgId).textContent="✅ Computer ki Excel se "+list.length+" dawai aa gayi!";
+toast("🎉 Excel se "+list.length+" dawai aa gayi!");
+}catch(e){ if(msgId) $(msgId).textContent="❌ Excel nahi parhi, CSV bana ke try karo"; }
+return;
+}
+autoImportText(ev.target.result,msgId);
+if(fileNameId) $(fileNameId).textContent="✅ Ho gaya! File: "+file.name;
+};
+if(file.name.toLowerCase().endsWith(".xlsx") || file.name.toLowerCase().endsWith(".xls")) r.readAsArrayBuffer(file);
+else r.readAsText(file);
+}
+function startCameraScan(){
+var box=$("qrReader");box.style.display="block";$("scanCamMsg").textContent="📷 Camera khul raha hai... Computer ki screen wale QR ke samne karo";
+try{
+html5Qr=new Html5Qrcode("qrReader");
+html5Qr.start({facingMode:"environment"},{fps:10,qrbox:{width:250,height:250}},
+function(txt){$("scanCamMsg").textContent="✅ Scan ho gaya! Data dal raha hun...";autoImportText(txt,"scanCamMsg");try{html5Qr.stop().then(function(){box.style.display="none"});}catch(e){}},
+function(err){}).catch(function(e){$("scanCamMsg").textContent="❌ Camera nahi khula. Chrome me kholo aur Camera Allow karo. Spck Preview me Camera band hota hai.";box.style.display="none"});
+}catch(e){$("scanCamMsg").textContent="❌ Camera nahi khula. Chrome me kholo."}
+}
+function stopCameraScan(){try{if(html5Qr){html5Qr.stop().then(function(){$("qrReader").style.display="none";$("scanCamMsg").textContent="Camera band kar diya."})}}catch(e){$("qrReader").style.display="none"}}
+function calcBill(){var sub=cart.reduce(function(s,i){return s+i.price*i.qty},0);var disc=coupon==="WELLNESS10"?Math.round(sub*.10):0;var del=sub===0?0:150;if(sub>=1500)del=0;return{sub:sub,disc:disc,del:del,total:sub-disc+del}}
+function renderOrder(){var b=calcBill();$("orderCountBadge").textContent=cart.reduce(function(s,i){return s+i.qty},0)+" dawa";var html="";cart.forEach(function(i){html+='<div class="orderCard"><div><b>'+i.name+'</b><div>Rs '+i.price+' x '+i.qty+' = <b>Rs '+(i.price*i.qty)+'</b></div></div><div><button data-dec="'+i.name+'" style="background:#FEE2E2">−</button> <b>'+i.qty+'</b> <button data-inc="'+i.name+'" style="background:#DCFCE7">+</button> <button data-del="'+i.name+'" style="background:#FEE2E2;color:#DC2626">❌</button></div></div>'});$("orderItems").innerHTML=html;$("orderBill").innerHTML='Subtotal: Rs '+b.sub+'<br>Discount: Rs '+b.disc+'<br>Delivery: '+(b.del===0?"FREE 🎉":"Rs "+b.del)+'<br><span style="font-size:18px">Total: Rs '+b.total+'</span>';buildMsg()}
+function buildMsg(){var b=calcBill();var ad=($("custaddress").value||"").trim()||"[Address likhein]";var pay=$("payment").value||"Cash on Delivery";var lines=cart.map(function(i){return i.name+" x"+i.qty+" = Rs "+(i.price*i.qty)}).join("\n");var msg="Assalam-o-Alaikum!\n\nMujhe Wellness Pharmacy se dawa order karni hai.\n\n📍 Address:\n"+ad+"\n\n💊 Order:\n"+lines+"\n\n💳 Payment: "+pay+"\n\n🧾 Bill: Subtotal Rs "+b.sub+" | Discount Rs "+b.disc+" | Delivery "+(b.del===0?"FREE":"Rs "+b.del)+" | TOTAL Rs "+b.total;$("waPreview").textContent=msg;$("waOrderLink").href=waLink("923172105978",msg)}
+function renderCust(){$("custListShow").innerHTML=khata.map(function(k){return '<div style="display:flex;justify-content:space-between;border-bottom:1px dashed #ddd;padding:6px 0;font-size:13px"><span><b>'+k.name+'</b> - '+k.phone+' - '+k.meds+'</span><span>Udhar Rs '+k.udhar+'</span></div>'}).join("")}
+function renderRecord(){$("recordList").innerHTML=khata.map(function(k){return '<div style="background:#fff;border:1px solid #ddd;border-radius:10px;padding:10px;margin:6px 0"><b>'+k.name+' - '+k.phone+'</b><div>'+k.meds+' - Total '+k.total+' | Diye '+k.paid+' | <b style="color:#DC2626">Udhar '+k.udhar+'</b></div></div>'}).join("")}
+function renderInv(){var q=($("invSearch").value||"").toLowerCase();var all=khata.filter(function(k){return !q||(k.name+" "+k.phone).toLowerCase().indexOf(q)>-1});$("invoiceList").innerHTML=all.map(function(k,i){return '<div style="background:#fff;border:1px solid #ddd;border-radius:10px;padding:10px;margin:6px 0"><b>'+(i+1)+'. '+k.name+' - '+k.phone+'</b><div>'+k.meds+' - Rs '+k.total+' | Diye '+k.paid+' | <b style="color:#DC2626">Udhar '+k.udhar+'</b></div></div>'}).join("")||"<p>Koi customer nahi.</p>"}
+function renderManual(){$("manualList").innerHTML=PRODS.map(function(p){return '<div style="display:flex;justify-content:space-between;border-bottom:1px dashed #ddd;padding:6px 0;font-size:13px"><span><b>'+p[0]+'</b> - Rs '+p[3]+'</span><span>Shop me hai ✅</span></div>'}).join("")}
+function showAdminList(){var q=($("adminSearch").value||"").toLowerCase();var html="";PRODS.forEach(function(p){if(q&&p[0].toLowerCase().indexOf(q)===-1)return;html+='<div style="display:flex;justify-content:space-between;border-bottom:1px dashed #ddd;padding:8px 0;font-size:13px"><span><b>'+p[0]+'</b> - Rs '+p[3]+'</span><button data-delpro="'+p[0]+'" style="background:#FEE2E2;color:#DC2626">❌ Delete</button></div>'});$("adminProducts").innerHTML=html}
+function makeShare(){var txt=JSON.stringify({khata:khata,prods:PRODS});var e=$("shareText");if(e)e.value=txt;return txt}
+renderShop();updateStats();
+document.addEventListener("click",function(e){
+if(e.target.id==="secretN"){nClicks++;clearTimeout(nTimer);nTimer=setTimeout(function(){nClicks=0},3000);if(nClicks>=10){nClicks=0;openLoginPage()}return}
+var t=e.target.closest("[data-add],[data-act],[data-tab],[data-inc],[data-dec],[data-del],[data-delpro]");
+if(!t){if(e.target.id==="congratsBox")$("congratsBox").style.display="none";return}
+if(t.hasAttribute("data-add")){var name=t.getAttribute("data-add"),price=Number(t.getAttribute("data-price"));var it=cart.find(function(x){return x.name===name});if(it)it.qty++;else cart.push({name:name,price:price,qty:1});$("cartCount").textContent=cart.reduce(function(a,b){return a+b.qty},0);$("congratsName").textContent=name;$("congratsCount").textContent=cart.reduce(function(a,b){return a+b.qty},0);$("congratsBox").style.display="flex";clearTimeout(window._ct);window._ct=setTimeout(function(){$("congratsBox").style.display="none"},3000);toast("✅ "+name+" add ho gayi");return}
+if(t.hasAttribute("data-inc")){var n1=t.getAttribute("data-inc");var it1=cart.find(function(x){return x.name===n1});if(it1)it1.qty++;renderOrder();$("cartCount").textContent=cart.reduce(function(a,b){return a+b.qty},0);return}
+if(t.hasAttribute("data-dec")){var n2=t.getAttribute("data-dec");var it2=cart.find(function(x){return x.name===n2});if(it2){it2.qty--;if(it2.qty<=0)cart=cart.filter(function(x){return x.name!==n2})}if(cart.length)renderOrder();else closeAll();$("cartCount").textContent=cart.reduce(function(a,b){return a+b.qty},0);return}
+if(t.hasAttribute("data-del")){var n3=t.getAttribute("data-del");cart=cart.filter(function(x){return x.name!==n3});$("cartCount").textContent=cart.reduce(function(a,b){return a+b.qty},0);if(cart.length)renderOrder();else closeAll();return}
+if(t.hasAttribute("data-delpro")){var n4=t.getAttribute("data-delpro");if(confirm(n4+" delete kar dun?")){PRODS=PRODS.filter(function(p){return p[0]!==n4});renderShop();showAdminList();toast("❌ "+n4+" delete")}return}
+if(t.hasAttribute("data-tab")){showTab(t.getAttribute("data-tab"));return}
+var act=t.getAttribute("data-act");
+if(act==="home")closeAll();
+else if(act==="offers")openOffers();
+else if(act==="parchi"){$("prescModal").style.display="block"}
+else if(act==="closePresc"){$("prescModal").style.display="none"}
+else if(act==="search"){var q=($("search").value||"").toLowerCase();document.querySelectorAll("#products .card").forEach(function(c){c.style.display=c.getAttribute("data-name").toLowerCase().indexOf(q)>-1?"block":"none"})}
+else if(act==="openOrder"){if(!cart.length){toast("⚠️ Pehle ADD TO CART dabao");return}hideAll();$("orderPage").style.display="block";renderOrder()}
+else if(act==="admin"){if(adminUnlocked){openAdmin();return}openLoginPage()}
+else if(act==="login"){var v=$("loginPassInput").value;if(v===ADMIN_PASS){adminUnlocked=true;toast("✅ Admin Unlock!");openAdmin()}else{$("loginPassMsg").textContent="❌ Ghalat Password!";$("loginPassInput").value=""}}
+else if(act==="lockAdmin"){adminUnlocked=false;closeAll()}
+else if(act==="applyCoupon"){var vv=$("coupon").value.trim().toUpperCase();if(vv==="WELLNESS10"){coupon=vv;toast("✅ 10% OFF lag gaya")}else{coupon="";toast("❌ Coupon ghalat")}renderOrder()}
+else if(act==="clearCart"){cart=[];$("cartCount").textContent="0";closeAll()}
+else if(act==="congratsOrder"){$("congratsBox").style.display="none";if(!cart.length)return;hideAll();$("orderPage").style.display="block";renderOrder()}
+else if(act==="closeCongrats"){$("congratsBox").style.display="none"}
+else if(act==="sendPresc"){var nn=($("prescName").value||"").trim()||"Customer",ph=($("prescPhone").value||"").trim()||"-";var msg="Assalam-o-Alaikum! Parchi Order hai.\n\n👤 Naam: "+nn+"\n📞 Phone: "+ph+"\n\n📸 Maine parchi ki photo attach ki hai, please dawai bata dein.";window.open(waLink("923172105978",msg),"_blank");toast("📲 WhatsApp khul gaya - wahan photo attach karo")}
+else if(act==="addManual"){var nm=($("mName").value||"").trim(),pp=Number($("mPrice").value),mrp=Number($("mMrp").value)||pp,use=($("mUse").value||"").trim()||"Dawai";if(!nm||!pp){toast("Naam aur Price likho");return}PRODS.push([nm,"Dawai","Wellness",pp,mrp,use]);renderShop();renderManual();$("mMsg").textContent="✅ "+nm+" add ho gayi!";$("mName").value="";$("mPrice").value="";$("mMrp").value="";$("mUse").value="";toast("✅ "+nm+" add ho gayi!")}
+else if(act==="importBig"){var tt=$("bigPaste").value;if(!tt.trim()){toast("Pehle paste karo");return}autoImportText(tt,"bigMsg")}
+else if(act==="downloadSample"){var b=new Blob(["Name,Company,MRP,Price,Kitni\nPanadol,GSK,85,69,50\nBrufen,Abbott,105,90,30\nRisek,Getz,145,120,20\n"],{type:"text/csv"});var aa=document.createElement("a");aa.href=URL.createObjectURL(b);aa.download="Wellness-Sample.csv";aa.click();toast("📥 Sample CSV Download!")}
+else if(act==="addKhata"){var nnn=($("custName").value||"").trim(),ph2=($("custPhone").value||"").trim(),meds=($("custMeds").value||"").trim()||"Dawai",tot=Number($("custTotal").value),paid=Number($("custPaid").value)||0;if(!nnn||!ph2||!tot){toast("Name, Phone, Total likho");return}var ud=Math.max(0,tot-paid);khata.unshift({name:nnn,phone:ph2,meds:meds,total:tot,paid:paid,udhar:ud});updateStats();renderCust();toast("✅ Customer Save! Udhar Rs "+ud)}
+else if(act==="startScan"){startCameraScan()}
+else if(act==="stopScan"){stopCameraScan()}
+else if(act==="importScan"){var t2=($("scanPaste").value||"").trim();if(!t2){toast("Pehle computer ka data paste karo");return}autoImportText(t2,"scanMsg");$("scanPaste").value=""}
+else if(act==="makeShare"){makeShare();toast("Data ban gaya!")}
+else if(act==="copyShare"){var e3=$("shareText");if(!e3.value)makeShare();e3.select();try{navigator.clipboard.writeText(e3.value);toast("📋 Copy ho gaya!")}catch(err){document.execCommand("copy")}}
+else if(act==="downloadBackup"){var b2=new Blob([makeShare()],{type:"application/json"});var a2=document.createElement("a");a2.href=URL.createObjectURL(b2);a2.download="Wellness-Backup.json";a2.click();toast("💾 Backup Download!")}
+else if(act==="importBackup"){var t3=($("backupPaste").value||"").trim();if(!t3){toast("Pehle backup paste karo");return}autoImportText(t3,null)}
+else if(act==="saveSettings"){toast("✅ Setting Save!")}
+});
+document.addEventListener("input",function(e){
+if(e.target.id==="search"){var q=(e.target.value||"").toLowerCase();document.querySelectorAll("#products .card").forEach(function(c){c.style.display=c.getAttribute("data-name").toLowerCase().indexOf(q)>-1?"block":"none"})}
+if(e.target.id==="custTotal"||e.target.id==="custPaid"){var tt2=Number($("custTotal").value)||0,pp2=Number($("custPaid").value)||0;$("khataPreview").textContent="Udhar: Rs "+Math.max(0,tt2-pp2)}
+if(e.target.id==="custaddress"||e.target.id==="payment"){if(cart.length)buildMsg()}
+if(e.target.id==="medSearch"){var qq=(e.target.value||"").toLowerCase();var h=$("medHistory");if(!qq){h.innerHTML="";return}var out=khata.filter(function(k){return k.meds.toLowerCase().indexOf(qq)>-1});h.innerHTML=out.map(function(k){return "<div>👤 "+k.name+" - "+k.meds+" - Rs "+k.total+"</div>"}).join("")||"<p>Kuch nahi mila</p>"}
+if(e.target.id==="invSearch")renderInv();
+if(e.target.id==="adminSearch")showAdminList();
+});
+$("mainFile").addEventListener("change",function(){autoImportFile(this.files&&this.files[0],"fileMsg","fileNameShow");this.value=""});
+$("scanFile").addEventListener("change",function(){autoImportFile(this.files&&this.files[0],"scanFileMsg",null);this.value=""});
+$("backupFile").addEventListener("change",function(){autoImportFile(this.files&&this.files[0],"backupFileMsg",null);this.value=""});
+$("loginPassInput").addEventListener("keydown",function(e){if(e.key==="Enter"){var v=this.value;if(v===ADMIN_PASS){adminUnlocked=true;toast("✅ Admin Unlock!");openAdmin()}else{$("loginPassMsg").textContent="❌ Ghalat Password!";this.value=""}}});
+})();
+</script>
+</body>
+</html>
